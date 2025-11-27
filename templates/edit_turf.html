@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Edit Turf - Turf Management{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow">
+        <div class="card-header bg-warning text-dark">
+          <h4 class="mb-0">Edit Turf: {{ turf.name }}</h4>
+        </div>
+        <div class="card-body">
+          {% if messages %}
+            <ul style="list-style:none;padding:0;margin-bottom:16px;">
+              {% for message in messages %}
+                <li style="background:#e9f7ef;border-radius:6px;padding:10px;color:#04683a;margin-bottom:8px;">
+                  {{ message }}
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+              {{ form.non_field_errors }}
+            </div>
+          {% endif %}
+
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+              <label for="{{ form.name.id_for_label }}" class="form-label">Turf Name</label>
+              {{ form.name }}
+              {% if form.name.errors %}
+                <div class="invalid-feedback d-block">{{ form.name.errors }}</div>
+              {% endif %}
+            </div>
+
+            <div class="mb-3">
+              <label for="{{ form.location.id_for_label }}" class="form-label">Location</label>
+              {{ form.location }}
+              {% if form.location.errors %}
+                <div class="invalid-feedback d-block">{{ form.location.errors }}</div>
+              {% endif %}
+            </div>
+
+            <div class="mb-3">
+              <label for="{{ form.price_per_hour.id_for_label }}" class="form-label">Price Per Hour (₹)</label>
+              {{ form.price_per_hour }}
+              {% if form.price_per_hour.errors %}
+                <div class="invalid-feedback d-block">{{ form.price_per_hour.errors }}</div>
+              {% endif %}
+            </div>
+
+            <div class="mb-3">
+              <label for="{{ form.image.id_for_label }}" class="form-label">Turf Image</label>
+              {% if turf.image %}
+                <div class="mb-2">
+                  <p><strong>Current Image:</strong></p>
+                  <img src="{{ turf.image.url }}" alt="{{ turf.name }}" style="max-width: 200px; border-radius: 6px;">
+                </div>
+              {% endif %}
+              {{ form.image }}
+              {% if form.image.errors %}
+                <div class="invalid-feedback d-block">{{ form.image.errors }}</div>
+              {% endif %}
+              <small class="form-text text-muted">Upload a new image to replace the current one.</small>
+            </div>
+
+            <button type="submit" class="btn btn-warning w-100 text-dark"><strong>Update Turf</strong></button>
+              <a href="{% url 'turf_list' %}" class="btn btn-secondary w-100 mt-2">Cancel</a>
+            </form>
+
+            <!-- Delete button (POST) -->
+            {% if user.is_staff %}
+            <form method="post" action="{% url 'delete_turf' turf.id %}" onsubmit="return confirm('Are you sure you want to delete this turf? This action cannot be undone.');">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-danger w-100 mt-3">Delete Turf</button>
+            </form>
+            {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Turf List - Turf Management{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+  <h2 class="text-center mb-4">Available Turfs</h2>
+
+  <div class="row">
+    {% for turf in turfs %}
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-sm h-100">
+        {% if turf.image %}
+        <img src="{{ turf.image.url }}" class="card-img-top" alt="{{ turf.name }}" style="height: 200px; object-fit: cover;">
+        {% else %}
+        <img src="{% static 'img/Logotipo do jogador de futebol em ação _ Vetor Premium.jpeg' %}" class="card-img-top" alt="turf available" style="height: 200px; object-fit: cover;">
+        {% endif %}
+
+        
+        <div class="card-body text-center">
+          <h5 class="card-title">{{ turf.name }}</h5>
+          <p class="card-text text-muted">{{ turf.location }}</p>
+          <p class="card-text"><strong>₹{{ turf.price_per_hour }} / hour</strong></p>
+          <div class="d-grid gap-2">
+            <a href="{% url 'book_turf' turf.id %}" class="btn btn-success">Book Now</a>
+            <a href="{% url 'edit_turf' turf.id %}" class="btn btn-warning btn-sm">Edit</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+      <p class="text-center"></p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

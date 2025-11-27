@@ -1,0 +1,145 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome Back!</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #00b894, #55efc4);
+            background-attachment: fixed;
+            font-family: "Poppins", sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .success-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .success-card {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .success-icon {
+            color: #00b894;
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #00b894;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .user-info {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .info-item {
+            margin: 15px 0;
+            color: #495057;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #00b894;
+            display: inline-block;
+            width: 120px;
+        }
+
+        .info-value {
+            color: #495057;
+        }
+
+        .action-buttons {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #00b894;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .last-login {
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="success-container">
+        <div class="success-card">
+            <div class="success-icon">👋</div>
+            <h1>Welcome Back, {{ user.username }}!</h1>
+            
+            <div class="user-info">
+                <div class="info-item">
+                    <span class="info-label">Username:</span>
+                    <span class="info-value">{{ user.username }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Email:</span>
+                    <span class="info-value">{{ user.email }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Name:</span>
+                    <span class="info-value">{{ user.first_name }} {{ user.last_name }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Account Type:</span>
+                    <span class="info-value">{% if user.is_staff %}Admin{% else %}User{% endif %}</span>
+                </div>
+            </div>
+
+                        <div class="action-buttons">
+                                <a href="{% url 'turf_list' %}" class="btn btn-primary">View Turfs</a>
+                                <form method="post" action="{% url 'logout' %}" style="display:inline;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-secondary">Logout</button>
+                                </form>
+                        </div>
+
+            <div class="last-login">
+                Last login: {{ user.last_login|date:"F j, Y, g:i a" }}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

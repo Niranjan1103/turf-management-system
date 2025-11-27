@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Register - Turf Management{% endblock %}
+
+{% block content %}
+<div style="display:flex;justify-content:center;padding:40px 0;">
+  <div style="width:100%;max-width:640px;">
+    <h2 style="text-align:center;margin-bottom:20px;">Register</h2>
+
+    {% if messages %}
+      <ul style="list-style:none;padding:0;margin-bottom:16px;">
+        {% for message in messages %}
+          <li style="background:#e9f7ef;border-radius:6px;padding:10px;color:#04683a;margin-bottom:8px;">
+            {{ message }}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <form method="post" action="{% url 'register' %}">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label for="id_username" class="form-label">Username</label>
+        <input type="text" name="username" id="id_username" class="form-control" value="{{ form.username.value|default_if_none:'' }}">
+      </div>
+
+      <div class="mb-3">
+        <label for="id_email" class="form-label">Email</label>
+        <input type="email" name="email" id="id_email" class="form-control" value="{{ form.email.value|default_if_none:'' }}">
+      </div>
+
+      <div class="mb-3">
+        <label for="id_password1" class="form-label">Password</label>
+        <input type="password" name="password1" id="id_password1" >
+      </div>
+
+      <div class="mb-3">
+        <label for="id_password2" class="form-label">Confirm Password</label>
+        <input type="password" name="password2" id="id_password2" >
+      </div>
+
+      <button type="submit" class="btn btn-success w-100">Register</button>
+    </form>
+
+    <p style="text-align:center;margin-top:12px;">
+      Already have an account? <a href="{% url 'login' %}">Login</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

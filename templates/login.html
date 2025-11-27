@@ -1,0 +1,170 @@
+
+{% load static %}
+
+{% block content %}
+<style>
+  /* ===== PROFESSIONAL LOGIN PAGE DESIGN ===== */
+
+  body {
+    background: linear-gradient(135deg, #00b894, #55efc4);
+    background-attachment: fixed;
+    font-family: "Poppins", sans-serif;
+  }
+
+  .login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+  }
+
+  .login-card {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    width: 900px;
+    max-width: 95%;
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  /* ===== Left Image Section ===== */
+  .login-image {
+    background: url("{% static 'images/turf-bg.jpg' %}") center/cover no-repeat;
+    flex: 1;
+    min-height: 400px;
+  }
+
+  /* ===== Right Form Section ===== */
+  .login-form {
+    flex: 1;
+    padding: 60px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .login-form h2 {
+    font-weight: 700;
+    color: #00b894;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  .login-form p {
+    text-align: center;
+    color: #6c757d;
+    margin-bottom: 30px;
+  }
+
+  label.form-label {
+    font-weight: 600;
+    color: #343a40;
+  }
+
+  .form-control {
+    border-radius: 10px;
+    padding: 10px;
+    border: 1px solid #ced4da;
+  }
+
+  .form-control:focus {
+    border-color: #00b894;
+    box-shadow: 0 0 6px rgba(0, 184, 148, 0.5);
+  }
+
+  .btn-login {
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 10px;
+    letter-spacing: 0.5px;
+    background-color: #00b894;
+    border: none;
+    transition: 0.3s;
+  }
+
+  .btn-login:hover {
+    background-color: #009874;
+    transform: translateY(-2px);
+  }
+
+  .register-link {
+    color: #00b894;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .register-link:hover {
+    text-decoration: underline;
+  }
+
+  .alert {
+    border-radius: 10px;
+  }
+
+  /* ===== Responsive Adjustments ===== */
+  @media (max-width: 768px) {
+    .login-card {
+      flex-direction: column;
+    }
+
+    .login-image {
+      height: 220px;
+    }
+
+    .login-form {
+      padding: 40px 25px;
+    }
+  }
+</style>
+
+<div class="login-wrapper">
+  <div class="login-card">
+    <!-- Left Side Image -->
+    <div class="login-image"></div>
+
+    <!-- Right Side Form -->
+    <div class="login-form">
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      <h2>Welcome Back</h2>
+      <p>Sign in to continue managing your turf</p>
+
+      <form method="post" action="">
+        {% csrf_token %}
+
+        <!-- Username -->
+        <div class="mb-3">
+          <label for="username" class="form-label">Username</label>
+          <input type="text" id="username" name="username" class="form-control" placeholder="Enter your username" required>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required>
+        </div>
+
+        <!-- Login Button -->
+        <button type="submit" class="btn btn-login w-100">Login</button>
+
+        <!-- Register Link -->
+        <p class="text-center mt-3">
+          Don’t have an account?
+          <a href="{% url 'register' %}" class="register-link">Register here</a>
+        </p>
+
+        {% if error %}
+          <div class="alert alert-danger mt-3 text-center">{{ error }}</div>
+      
+          </div>
+        {% endif %}
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

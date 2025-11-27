@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Booking Confirmed - Turf Management{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow">
+        <div class="card-header bg-success text-white text-center">
+          <h4 class="mb-0">✓ Booking Confirmed</h4>
+        </div>
+        <div class="card-body">
+          <div class="alert alert-success text-center">
+            <p class="mb-0">Your booking has been successfully confirmed!</p>
+          </div>
+
+          <div class="booking-details">
+            <p><strong>Turf Name:</strong> {{ booking.turf.name }}</p>
+            <p><strong>Location:</strong> {{ booking.turf.location }}</p>
+            <p><strong>Price per Hour:</strong> ₹{{ booking.turf.price_per_hour }}</p>
+            <hr>
+            <p><strong>Booking Date:</strong> {{ booking.date|date:"d M, Y" }}</p>
+            <p><strong>Start Time:</strong> {{ booking.start_time|time:"H:i" }}</p>
+            <p><strong>End Time:</strong> {{ booking.end_time|time:"H:i" }}</p>
+            <p><strong>Status:</strong> <span class="badge bg-success">{{ booking.get_status_display|default:booking.status }}</span></p>
+            <p><strong>Booking ID:</strong> #{{ booking.id }}</p>
+            <p><strong>Created:</strong> {{ booking.created_at|date:"d M, Y H:i" }}</p>
+            
+            {% if payment %}
+              <hr>
+              <h6 class="mb-2">Payment Information</h6>
+              <p><strong>Amount Paid:</strong> ₹{{ payment.amount|floatformat:2 }}</p>
+              <p><strong>Payment Method:</strong> {{ payment.get_payment_method_display }}</p>
+              <p><strong>Payment Status:</strong> <span class="badge bg-info">{{ payment.get_status_display }}</span></p>
+              <p><strong>Transaction ID:</strong> {{ payment.transaction_id }}</p>
+              <p><strong>Paid On:</strong> {{ payment.created_at|date:"d M, Y H:i" }}</p>
+            {% endif %}
+          </div>
+
+          <div class="mt-4">
+            <a href="{% url 'turf_list' %}" class="btn btn-primary w-100">Back to Turfs</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .booking-details {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+  }
+  .booking-details p {
+    margin-bottom: 10px;
+  }
+</style>
+{% endblock %}
