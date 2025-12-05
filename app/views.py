@@ -3,6 +3,7 @@ from django.contrib import messages
 from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
+from django.http import HttpResponseNotAllowed
 from .forms import CombinedRegistrationForm, BookingForm, TurfForm, PaymentForm
 from .models import TurfOwner, Turf, Booking, Payment
 from django.db import transaction
@@ -10,6 +11,7 @@ from django.db.models import Q
 import uuid
 from decimal import Decimal
 from datetime import datetime
+from django.contrib.admin.views.decorators import staff_member_required
 
 
 def register(request):
@@ -61,12 +63,21 @@ def register_view(request):
     return register(request)
 
 
-@require_POST
 def logout_view(request):
-    """Log the user out (POST-only for CSRF protection)."""
+    """Log the user out.
+
+    We prefer POST (the templates use a POST form with CSRF) but allow
+    GET as a safe fallback so bookmarked/linked logouts or older templates
+    still work for users who click a logout link.
+    """
+    if request.method not in ("POST", "GET"):
+        return HttpResponseNotAllowed(["GET", "POST"])
+
     logout(request)
     messages.info(request, "You have been logged out.")
-    return redirect('login')
+    # Redirect to the home page so users don't immediately land on the
+    # login form where browser autofill might still display username/password.
+    return redirect('index')
 
 
 def turf_list(request):
@@ -207,3 +218,28 @@ def booking_success(request, booking_id):
     booking = get_object_or_404(Booking, id=booking_id, user=request.user)
     payment = Payment.objects.filter(booking=booking).first()
     return render(request, 'booking_success.html', {'booking': booking, 'payment': payment})
+
+
+@staff_member_required
+def admin_dashboard(request):
+    """A simple admin dashboard for site managers.
+
+    Displays quick stats and recent activity so staff can manage the site.
+    """
+    total_turfs = Turf.objects.count()
+    total_bookings = Booking.objects.count()
+    pending_bookings = Booking.objects.filter(status='pending').count()
+    confirmed_bookings = Booking.objects.filter(status='confirmed').count()
+    recent_bookings = Booking.objects.select_related('user', 'turf').order_by('-created_at')[:10]
+    recent_payments = Payment.objects.select_related('booking').order_by('-created_at')[:10]
+
+    context = {
+        'total_turfs': total_turfs,
+        'total_bookings': total_bookings,
+        'pending_bookings': pending_bookings,
+        'confirmed_bookings': confirmed_bookings,
+        'recent_bookings': recent_bookings,
+        'recent_payments': recent_payments,
+    }
+
+    return render(request, 'admin_dashboard.html', context)

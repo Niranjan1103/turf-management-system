@@ -22,4 +22,10 @@ class PaymentAdmin(admin.ModelAdmin):
     search_fields = ('booking__id', 'transaction_id')
 
 
+# Admin site branding
+admin.site.site_header = "Turf Management Admin"
+admin.site.site_title = "TurfAdmin"
+admin.site.index_title = "Site Administration"
+
+
 

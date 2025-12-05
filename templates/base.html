@@ -24,17 +24,17 @@
     }
 
     .navbar {
-        background: linear-gradient(135deg, #00b894, #55efc4);
+        background: linear-gradient(135deg, #00ff2a, #284420);
         box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     }
     .navbar-brand {
         display: flex;
         align-items: center;
         font-weight: 700;
-        color: white !important;
+        color: rgb(255, 255, 255) !important;
     }
     .nav-link {
-        color: white !important;
+        color: rgb(255, 255, 255) !important;
         font-weight: 500;
     }
     .nav-link:hover {
@@ -80,6 +80,15 @@
                     <li class="nav-item">
                         <a class="nav-link disabled" href="#">{{ user.username }}</a>
                     </li>
+
+                    {% if user.is_staff %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'admin_dashboard' %}">Admin Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin/">Django Admin</a>
+                    </li>
+                    {% endif %}
 
                     <li class="nav-item">
                         <form method="post" action="{% url 'logout' %}" class="d-inline">

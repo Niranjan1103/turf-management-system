@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-3">Admin Dashboard</h2>
+
+  <div class="row mb-4">
+    <div class="col-md-3">
+      <div class="card p-3 shadow-sm">
+        <h5>Total Turfs</h5>
+        <p class="display-6">{{ total_turfs }}</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3 shadow-sm">
+        <h5>Total Bookings</h5>
+        <p class="display-6">{{ total_bookings }}</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3 shadow-sm">
+        <h5>Pending Bookings</h5>
+        <p class="display-6 text-warning">{{ pending_bookings }}</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3 shadow-sm">
+        <h5>Confirmed</h5>
+        <p class="display-6 text-success">{{ confirmed_bookings }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card mb-3">
+        <div class="card-header">Recent Bookings</div>
+        <div class="card-body p-0">
+          <table class="table mb-0">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>User</th>
+                <th>Turf</th>
+                <th>Date</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for b in recent_bookings %}
+                <tr>
+                  <td>{{ b.id }}</td>
+                  <td>{{ b.user.username }}</td>
+                  <td>{{ b.turf.name }}</td>
+                  <td>{{ b.date }}</td>
+                  <td>{{ b.start_time }}</td>
+                  <td>{{ b.end_time }}</td>
+                  <td>{{ b.status }}</td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="7" class="text-center">No bookings yet</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card mb-3">
+        <div class="card-header">Recent Payments</div>
+        <div class="card-body p-0">
+          <table class="table mb-0">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Booking</th>
+                <th>Amount</th>
+                <th>Method</th>
+                <th>Status</th>
+                <th>When</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for p in recent_payments %}
+                <tr>
+                  <td>{{ p.id }}</td>
+                  <td>{{ p.booking.id }}</td>
+                  <td>{{ p.amount }}</td>
+                  <td>{{ p.payment_method }}</td>
+                  <td>{{ p.status }}</td>
+                  <td>{{ p.created_at }}</td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="6" class="text-center">No payments yet</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
